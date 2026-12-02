@@ -34,7 +34,9 @@ class Select extends Component {
     const result = [];
     const value = this.multiple ? this.value || [] : [this.value];
     for (let i = 0, len = value.length; i < len; i++) {
-      const option = this.options?.find((option) => normalizeOption(option).value === value[i]);
+      const option = this.options?.find(
+        (option) => normalizeOption(option).value === value[i],
+      );
       if (option) result.push(normalizeOption(option).label);
     }
     return result.join(", ");
@@ -62,14 +64,24 @@ class Select extends Component {
         const selection = [];
         for (let i = 0, len = this.options.length; i < len; i++) {
           const { label, value } = normalizeOption(this.options[i]);
-          if (this.filterable && this.search && !label.toLowerCase().includes(this.search.toLowerCase())) continue;
+          if (
+            this.filterable &&
+            this.search &&
+            !label.toLowerCase().includes(this.search.toLowerCase())
+          )
+            continue;
           selection.push({ label, value });
         }
         if (selection.length === 1) this.#select(selection[0].value);
         break;
       }
       case "Backspace":
-        if (this.multiple && this.#input?.selectionStart === 0 && !this.#input.selectionEnd && this.value?.length)
+        if (
+          this.multiple &&
+          this.#input?.selectionStart === 0 &&
+          !this.#input.selectionEnd &&
+          this.value?.length
+        )
           this.#select(this.value[this.value.length - 1]);
         break;
       default:
@@ -83,7 +95,8 @@ class Select extends Component {
       value: {
         get: () => this.value,
         set: (value) => {
-          if (this.disabled || this.readonly || equals(this.value, value)) return;
+          if (this.disabled || this.readonly || equals(this.value, value))
+            return;
           this.value = this.multiple && !Array.isArray(value) ? [value] : value;
         },
         configurable: false,
@@ -96,7 +109,8 @@ class Select extends Component {
     if (this.multiple) {
       if (value === undefined || value === null) this.value = [];
       else if (!Array.isArray(this.value)) this.value = [value];
-      else if (this.value.includes(value)) this.value = this.value.filter((v) => v !== value);
+      else if (this.value.includes(value))
+        this.value = this.value.filter((v) => v !== value);
       else this.value = [...this.value, value];
     } else this.value = value;
     if (this.#input) this.#input.value = "";
@@ -122,9 +136,9 @@ class Select extends Component {
           style={{
             position: "relative",
             height: "auto!",
-            minHeight: "10rem",
+            minHeight: "calc(6rem + calc($spacing * 2))",
             maxWidth: "calc(100% - 8rem)!",
-            paddingRight: "2rem!",
+            paddingRight: "$spacing!",
             container: "default",
             gap: "0",
             flexWrap: "wrap",
@@ -141,7 +155,7 @@ class Select extends Component {
               style={{
                 col: "auto",
                 padding: "0",
-                margin: "-2rem 0",
+                margin: "calc($spacing * -1) 0",
                 border: "none",
                 background: "none",
               }}
@@ -152,7 +166,7 @@ class Select extends Component {
           open={this.open}
           onOutsideClick={(e) => this.#close(e.target)}
           style={{
-            ...this.anchor("bottom", { gap: "2rem" }),
+            ...this.anchor("bottom", { gap: "$spacing" }),
             container: "default",
             gap: "1rem",
             padding: "1rem",
@@ -166,8 +180,15 @@ class Select extends Component {
         >
           {this.options?.reduce((result, option) => {
             const { label, value } = normalizeOption(option);
-            if (this.filterable && this.search && !label.toLowerCase().includes(this.search.toLowerCase())) return result;
-            const selected = (this.multiple ? this.value || [] : [this.value]).includes(value);
+            if (
+              this.filterable &&
+              this.search &&
+              !label.toLowerCase().includes(this.search.toLowerCase())
+            )
+              return result;
+            const selected = (
+              this.multiple ? this.value || [] : [this.value]
+            ).includes(value);
             return [
               ...result,
               <Button
@@ -180,7 +201,9 @@ class Select extends Component {
                 }}
               />,
             ];
-          }, []) || <span style={{ padding: "1rem", color: "muted" }}>No options</span>}
+          }, []) || (
+            <span style={{ padding: "1rem", color: "muted" }}>No options</span>
+          )}
         </Popover>
       </>
     );

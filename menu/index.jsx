@@ -54,10 +54,14 @@ class Menu extends Component {
     for (let i = this.itemRefs.length; i >= 0; i--) {
       const item = this.itemRefs[i];
       if (!item) continue;
-      const itemSpace = this.type === "horizontal" ? item.offsetLeft + item.clientWidth : item.offsetTop + item.clientHeight;
+      const itemSpace =
+        this.type === "horizontal"
+          ? item.offsetLeft + item.clientWidth
+          : item.offsetTop + item.clientHeight;
       if (space < itemSpace) continue;
       this.visibleIndex = i + 1;
-      this.dropdownPosition = itemSpace + parseFloat(window.getComputedStyle(element).gap);
+      this.dropdownPosition =
+        itemSpace + parseFloat(window.getComputedStyle(element).gap);
       return;
     }
     this.visibleIndex = this.itemRefs.length;
@@ -73,8 +77,8 @@ class Menu extends Component {
           {
             container: "default",
             flexWrap: this.type === "horizontal" && "nowrap",
-            padding: "0.5rem",
-            gap: "0.5rem",
+            padding: "calc($spacing / 4)",
+            gap: "calc($spacing / 4)",
             background: "default",
             radius: "rounded",
             border: "default",
@@ -128,7 +132,10 @@ class Menu extends Component {
                 {...props}
                 ref={
                   props["ref"]
-                    ? Ref.forward(props["ref"], this.#registerItem.bind(this, index))
+                    ? Ref.forward(
+                        props["ref"],
+                        this.#registerItem.bind(this, index),
+                      )
                     : this.#registerItem.bind(this, index)
                 }
               />,
@@ -140,7 +147,10 @@ class Menu extends Component {
               {...props}
               ref={
                 props["ref"]
-                  ? Ref.forward(props["ref"], this.#registerItem.bind(this, index))
+                  ? Ref.forward(
+                      props["ref"],
+                      this.#registerItem.bind(this, index),
+                    )
                   : this.#registerItem.bind(this, index)
               }
             />,
@@ -153,7 +163,9 @@ class Menu extends Component {
               position: "absolute",
               align: "bottom",
               inset:
-                this.type === "horizontal" ? `0 auto 0 ${this.dropdownPosition}px` : `auto 0 ${this.dropdownPosition}px 0`,
+                this.type === "horizontal"
+                  ? `0 auto 0 ${this.dropdownPosition}px`
+                  : `auto 0 ${this.dropdownPosition}px 0`,
               icon: this.type === "horizontal" ? "e5d3" : "e5d3",
               opacity: "1!",
               pointerEvents: "auto!",

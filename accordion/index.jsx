@@ -1,7 +1,14 @@
 import { Component } from "@vistta/js";
 import { Style, style as globalStyle } from "../utils";
 
-const HANDLED_PROPS = ["style", "open", "title", "icon", "iconPosition", "onClick"];
+const HANDLED_PROPS = [
+  "style",
+  "open",
+  "title",
+  "icon",
+  "iconPosition",
+  "onClick",
+];
 
 /**
  * @typedef {JSX.EventHandlers & {
@@ -96,12 +103,14 @@ class Accordion extends Component {
   get iconCode() {
     if (this.icon === false) return false;
     if (typeof this.icon === "string") return this.icon;
-    if (typeof this.icon === "object" && this.icon.code !== undefined) return this.icon.code;
+    if (typeof this.icon === "object" && this.icon.code !== undefined)
+      return this.icon.code;
     return "e313";
   }
 
   get iconPosition() {
-    if (typeof this.icon === "object" && this.icon.position !== undefined) return this.icon.position;
+    if (typeof this.icon === "object" && this.icon.position !== undefined)
+      return this.icon.position;
     return "left";
   }
 
@@ -127,7 +136,7 @@ class Accordion extends Component {
           style={{
             col: "full",
             cursor: "pointer",
-            p: "2rem",
+            p: "$spacing",
             icon: this.iconCode,
             ":before": {
               float: this.iconPosition === "right" ? "right" : "left",
@@ -146,7 +155,7 @@ class Accordion extends Component {
           style={{
             col: "full",
             container: "default",
-            p: "2rem",
+            p: "$spacing",
             display: this.open ? "block" : "none",
             height: this.open ? "auto" : 0,
             transition: "display $duration allow-discrete, height $duration",

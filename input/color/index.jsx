@@ -110,7 +110,9 @@ class Color extends Component {
               display: "inline-block",
             }}
           />
-          <span style={{ col: "default", opacity: this.value ? 1 : 0.5 }}>{this.value || "Select color"}</span>
+          <span style={{ col: "default", opacity: this.value ? 1 : 0.5 }}>
+            {this.value || "Select color"}
+          </span>
         </div>
         {this.open && (
           <ColorPopover
@@ -135,7 +137,9 @@ class ColorPopover extends Component {
     this.#boundClose = (e) => {
       if (this.#popover && !this.#popover.contains(e.target)) this.onClose?.();
     };
-    requestAnimationFrame(() => document.addEventListener("pointerdown", this.#boundClose));
+    requestAnimationFrame(() =>
+      document.addEventListener("pointerdown", this.#boundClose),
+    );
   }
 
   onDisconnect() {
@@ -156,7 +160,12 @@ class ColorPopover extends Component {
         }}
         inert
       >
-        <ColorPicker current={this.current} presets={this.presets} recent={this.recent} onSelect={this.onSelect} />
+        <ColorPicker
+          current={this.current}
+          presets={this.presets}
+          recent={this.recent}
+          onSelect={this.onSelect}
+        />
       </Popover>
     );
   }
@@ -175,7 +184,8 @@ class ColorPicker extends Component {
   onConnect() {
     this.#boundMove = (e) => this.#onMove(e);
     this.#boundUp = () => {
-      if (this.#dragging) this.onSelect?.(hsvToHex(this.hue, this.sat, this.val));
+      if (this.#dragging)
+        this.onSelect?.(hsvToHex(this.hue, this.sat, this.val));
       this.#dragging = null;
     };
     document.addEventListener("mousemove", this.#boundMove);
@@ -214,7 +224,9 @@ class ColorPicker extends Component {
     const x = (e.touches?.[0]?.clientX ?? e.clientX) - rect.left;
     const y = (e.touches?.[0]?.clientY ?? e.clientY) - rect.top;
     this.sat = Math.round(Math.min(100, Math.max(0, (x / rect.width) * 100)));
-    this.val = Math.round(Math.min(100, Math.max(0, 100 - (y / rect.height) * 100)));
+    this.val = Math.round(
+      Math.min(100, Math.max(0, 100 - (y / rect.height) * 100)),
+    );
   }
 
   #updateHue(e) {
@@ -370,7 +382,10 @@ class ColorPicker extends Component {
                 style={{
                   ...SWATCH_STYLE,
                   backgroundColor: color,
-                  border: this.#currentHex === color ? ".5rem solid $fore-color" : ".5rem solid transparent",
+                  border:
+                    this.#currentHex === color
+                      ? ".5rem solid $fore-color"
+                      : ".5rem solid transparent",
                 }}
               />
             ))}
@@ -387,7 +402,10 @@ class ColorPicker extends Component {
                   style={{
                     ...SWATCH_STYLE,
                     backgroundColor: color,
-                    border: this.#currentHex === color ? ".5rem solid $fore-color" : ".5rem solid transparent",
+                    border:
+                      this.#currentHex === color
+                        ? ".5rem solid $fore-color"
+                        : ".5rem solid transparent",
                   }}
                 />
               ))}
@@ -441,5 +459,9 @@ function hexToHSV(hex) {
 }
 
 function hexToRGB(hex) {
-  return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  return [
+    parseInt(hex.slice(1, 3), 16),
+    parseInt(hex.slice(3, 5), 16),
+    parseInt(hex.slice(5, 7), 16),
+  ];
 }

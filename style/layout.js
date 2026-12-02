@@ -1,5 +1,10 @@
 export default (config, result) => {
-  const baseContainer = "display: flex; width: 100%; flex-flow: row wrap; gap: 2rem; >*:($gap: 2rem);";
+  /* Global Vars */
+  result.vars.spacing = config.spacing ?? "2rem";
+
+  /* Layout */
+  const baseContainer =
+    "display: flex; width: 100%; flex-flow: row wrap; gap: $spacing; >*:($gap: $spacing);";
   result.properties.container = {
     default: baseContainer + " align-content: baseline;",
     start: baseContainer + " justify-content: flex-start;",
@@ -21,7 +26,7 @@ export default (config, result) => {
       `flex: none; width: calc(((100% - (${len - 1} * $gap)) / ${len}) * ${i} + ${i - 1} * $gap);`;
 
   result.properties.gap = {
-    default: "gap: 2rem; >*:($gap: 2rem)",
+    default: "gap: $spacing; >*:($gap: $spacing)",
     "*": "gap: ${}; >*:($gap: ${})",
   };
 

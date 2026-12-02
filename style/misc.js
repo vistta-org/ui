@@ -36,11 +36,12 @@ export default (_, result) => {
     "dialog, [popover]": {
       inset: "0",
       margin: "auto",
-      padding: "2rem",
+      padding: "$spacing",
       border: "none",
       "border-radius": "$default-radius",
       color: "$fore-color",
-      background: "light-dark(transparent(tint($back-color, 5%), 10%), transparent(tint($back-color, 5%), 10%))",
+      background:
+        "light-dark(transparent(tint($back-color, 5%), 10%), transparent(tint($back-color, 5%), 10%))",
       "backdrop-filter": "$blur",
       "box-shadow": "$shadow",
       overflow: "clip",
@@ -108,13 +109,15 @@ export default (_, result) => {
         background: "$success-color",
       },
 
-      "&::-webkit-meter-suboptimum-value, &:-moz-meter-sub-optimum::-moz-meter-bar": {
-        background: "$warning-color",
-      },
+      "&::-webkit-meter-suboptimum-value, &:-moz-meter-sub-optimum::-moz-meter-bar":
+        {
+          background: "$warning-color",
+        },
 
-      "&::-webkit-meter-even-less-good-value, &:-moz-meter-sub-sub-optimum::-moz-meter-bar,": {
-        background: "$error-color",
-      },
+      "&::-webkit-meter-even-less-good-value, &:-moz-meter-sub-sub-optimum::-moz-meter-bar,":
+        {
+          background: "$error-color",
+        },
     },
 
     table: {
@@ -126,7 +129,7 @@ export default (_, result) => {
       background: "$back-color",
 
       "th, td": {
-        padding: "2rem",
+        padding: "$spacing",
         "text-align": "left",
       },
 

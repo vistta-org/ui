@@ -41,10 +41,17 @@ class Toast extends Component {
         onOutsideClick={this.onOutsideClick}
         style={Style.assign(
           {
-            p: "4rem",
-            inset: this.styleObj?.float === "bottom" ? "100% auto auto 50%" : "0% auto auto 50%",
-            translate: this.styleObj?.float === "bottom" ? "-50% calc(-100% - 4rem)" : "-50% 4rem",
-            animate: this.styleObj?.float === "bottom" ? "slide-top" : "slide-bottom",
+            p: "calc($spacing * 2)",
+            inset:
+              this.styleObj?.float === "bottom"
+                ? "100% auto auto 50%"
+                : "0% auto auto 50%",
+            translate:
+              this.styleObj?.float === "bottom"
+                ? "-50% calc(-100% - $spacing * 2)"
+                : "-50% calc($spacing * 2)",
+            animate:
+              this.styleObj?.float === "bottom" ? "slide-top" : "slide-bottom",
             width: "max-content",
             background: getBackgroundColor(this.styleObj?.variant || "basic"),
             backdropFilter: "$blur",
@@ -61,7 +68,7 @@ class Toast extends Component {
               style={{
                 variant: "raw",
                 display: "inline",
-                ml: "4rem",
+                ml: "calc($spacing * 2)",
                 p: "0!",
                 float: "right",
                 color: "inherit!",
@@ -80,7 +87,12 @@ class Toast extends Component {
 export default Toast;
 
 function getBackgroundColor(variant) {
-  if (variant === "success" || variant === "error" || variant === "info" || variant === "warning")
+  if (
+    variant === "success" ||
+    variant === "error" ||
+    variant === "info" ||
+    variant === "warning"
+  )
     return `color-mix(in srgb, color-mix(in srgb, $${variant}-color 80%, $back-color) 80%, transparent)`;
   return `color-mix(in srgb, color-mix(in srgb, $fore-color 20%, $back-color) 80%, transparent)`;
 }

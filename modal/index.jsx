@@ -37,7 +37,10 @@ class Modal extends Component {
 
   #register(element) {
     this.#node = element;
-    if (this.open) requestAnimationFrame(() => this.#node.isConnected && this.#node.showModal());
+    if (this.open)
+      requestAnimationFrame(
+        () => this.#node.isConnected && this.#node.showModal(),
+      );
     element.show = () => (this.open = true);
     this.#close = element.close?.bind?.(element);
     element.close = () => (this.open = false);
@@ -65,8 +68,8 @@ class Modal extends Component {
             maxWidth: "min(600px, calc(100vw - 8rem))",
             maxHeight: "calc(100vh - 8rem)",
             overflow: "clip auto",
-            p: "4rem",
-            gap: "4rem",
+            p: "calc($spacing * 2)",
+            gap: "calc($spacing * 2)",
             animate: "fade",
           },
           this.globalStyle.modal || {},
@@ -74,7 +77,11 @@ class Modal extends Component {
         )}
         {...this.props(...HANDLED_PROPS)}
       >
-        {this.title && <h5 style="col:full; mb:2rem; p:0 2rem 2rem">{this.title}</h5>}
+        {this.title && (
+          <h5 style="col:full; mb:$spacing; p:0 $spacing $spacing">
+            {this.title}
+          </h5>
+        )}
         {this.children}
         {this.actions && this.actions.length > 0 && (
           <div style="col:full; container:end; gap:inherit;">

@@ -32,8 +32,10 @@ export default (config, result) => {
 
   /* Animations */
   result.vars["animate-transform"] = "none";
-  result.vars["animate-duration"] = config.animation?.duration ?? config.duration ?? "0.35s";
-  result.vars["animate-range"] = config.animation?.range ?? "contain -5% contain 15%";
+  result.vars["animate-duration"] =
+    config.animation?.duration ?? config.duration ?? "0.35s";
+  result.vars["animate-range"] =
+    config.animation?.range ?? "contain -5% contain 15%";
   result.animations["animate-from-property"] = {
     from: {
       opacity: "0",
@@ -90,7 +92,9 @@ export default (config, result) => {
 
   /* Border */
   result.vars["border-size"] = config.border?.size ?? "1px";
-  result.root["$border-color"] = config.border?.color ?? "light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.05))";
+  result.root["$border-color"] =
+    config.border?.color ??
+    "light-dark(rgba(0, 0, 0, 0.075), rgba(255, 255, 255, 0.05))";
   result.properties["border"] = {
     default: "border: $border-size solid $border-color",
     x: "border-left: $border-size solid $border-color; border-right: $border-size solid $border-color",
@@ -111,7 +115,10 @@ export default (config, result) => {
 
   /* Border Radius */
   result.vars["default-radius"] = config.radius ?? "8px";
-  result.vars.rounded = parseInt(result.vars["default-radius"]) > 0 ? result.vars["default-radius"] : "8px";
+  result.vars.rounded =
+    parseInt(result.vars["default-radius"]) > 0
+      ? result.vars["default-radius"]
+      : "8px";
   result.vars.edged = "0";
   result.vars.circular = "50%";
   const radius = (value) => ({
@@ -153,7 +160,7 @@ export default (config, result) => {
     width: "100%",
     height: "$border-size",
     background: "$border-color",
-    margin: "4rem 0",
+    margin: "calc($spacing * 2) 0",
     display: "block",
 
     ":after": {
@@ -161,7 +168,7 @@ export default (config, result) => {
       content: "attr(label)",
       "max-width": "90%",
       left: "50%",
-      padding: "0 2rem",
+      padding: "0 $spacing",
       color: "$border-color",
       "font-size": "$font-size-small",
       "backdrop-filter": "$blur",
@@ -178,8 +185,14 @@ export default (config, result) => {
       ...divider,
       height: "100%",
       width: "$border-size",
-      margin: "0 4rem",
-      ":after": { ...divider[":after"], top: "50%", "max-height": "90%", "max-width": "unset", padding: "2rem 0" },
+      margin: "0 calc($spacing * 2)",
+      ":after": {
+        ...divider[":after"],
+        top: "50%",
+        "max-height": "90%",
+        "max-width": "unset",
+        padding: "$spacing 0",
+      },
     },
   };
 
@@ -200,7 +213,8 @@ export default (config, result) => {
       border: "none",
 
       "&:not(:first-child)": {
-        [vertical ? "border-top" : "border-left"]: "$border-size solid $border-color",
+        [vertical ? "border-top" : "border-left"]:
+          "$border-size solid $border-color",
       },
     },
   });
@@ -224,7 +238,10 @@ export default (config, result) => {
     src: `url('${icons}') format('truetype')`,
   };
   result.fonts[iconFontFamily ?? "Material Symbols"] = options;
-  result.animations["loading"] = { from: { rotate: "0deg" }, to: { rotate: "360deg" } };
+  result.animations["loading"] = {
+    from: { rotate: "0deg" },
+    to: { rotate: "360deg" },
+  };
   result.properties["icon"] = {
     loading:
       ":before:(content: ''; display:inline-block; float: left; animation: loading 1s linear infinite; height:$icon-size; width:$icon-size; border-radius:50%; border:.5rem solid currentColor; border-top-color:transparent; border-right-color:transparent)",
@@ -342,9 +359,11 @@ export default (config, result) => {
     lowercase: "text-transform: lowercase",
     uppercase: "text-transform: uppercase",
     capitalize: "text-transform: capitalize",
-    ellipsis: "overflow: clip visible; text-overflow: ellipsis; white-space: nowrap",
+    ellipsis:
+      "overflow: clip visible; text-overflow: ellipsis; white-space: nowrap",
     clip: "overflow: clip visible; text-overflow: clip; white-space: nowrap",
-    trucante: "display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: clip visible",
+    trucante:
+      "display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: clip visible",
     break: "hyphens: auto; word-break: break-word; white-space: break-spaces",
   };
 
@@ -357,11 +376,12 @@ export default (config, result) => {
       maxWidth: "50vw",
       content: "attr(tooltip)",
       inset: "50% auto auto 50%",
-      padding: "1rem 2rem",
+      padding: "calc($spacing / 2) $spacing",
       fontSize: "$font-size-small",
       whiteSpace: "break-spaces",
       color: "$fore-color",
-      background: "light-dark(transparent(tint($back-color, 5%), 5%), transparent(tint($back-color, 5%), 5%))",
+      background:
+        "light-dark(transparent(tint($back-color, 5%), 5%), transparent(tint($back-color, 5%), 5%))",
       backdropFilter: "$blur",
       borderRadius: "$default-radius",
       boxShadow: "$shadow",
@@ -379,16 +399,18 @@ export default (config, result) => {
         ":after": {
           opacity: "1",
           inset: "var(--tooltip-position, 0 auto auto 50%)",
-          translate: "var(--tooltip-translate, -50% calc(-100% - 2rem))",
+          translate: "var(--tooltip-translate, -50% calc(-100% - $spacing))",
         },
       },
     },
   };
   result.properties["tooltip"] = {
-    top: "$tooltip-position: 0 auto auto 50%; $tooltip-translate: -50% calc(-100% - 2rem)",
-    right: "$tooltip-position: 50% auto auto 100%; $tooltip-translate: 2rem -50%",
-    bottom: "$tooltip-position: 100% auto auto 50%; $tooltip-translate: -50% 2rem",
-    left: "$tooltip-position: 50% auto auto 0; $tooltip-translate: calc(-100% - 2rem) -50%",
+    top: "$tooltip-position: 0 auto auto 50%; $tooltip-translate: -50% calc(-100% - $spacing)",
+    right:
+      "$tooltip-position: 50% auto auto 100%; $tooltip-translate: $spacing -50%",
+    bottom:
+      "$tooltip-position: 100% auto auto 50%; $tooltip-translate: -50% $spacing",
+    left: "$tooltip-position: 50% auto auto 0; $tooltip-translate: calc(-100% - $spacing) -50%",
   };
 
   return result;

@@ -2,11 +2,36 @@ import { Component } from "@vistta/js";
 import { Style, getTooltipLabel, style as globalStyle } from "../utils";
 
 const ICON_POSITION = {
-  left: { pl: "10rem", ":before": { position: "absolute", left: "2rem", top: "50%", translate: "0 -50%" } },
-  right: { pr: "10rem", ":before": { position: "absolute", right: "2rem", top: "50%", translate: "0 -50%" } },
+  left: {
+    pl: "10rem",
+    ":before": {
+      position: "absolute",
+      left: "2rem",
+      top: "50%",
+      translate: "0 -50%",
+    },
+  },
+  right: {
+    pr: "10rem",
+    ":before": {
+      position: "absolute",
+      right: "2rem",
+      top: "50%",
+      translate: "0 -50%",
+    },
+  },
 };
 
-const HANDLED_PROPS = ["name", "label", "icon", "loading", "style", "tooltip", "disabled", "type"];
+const HANDLED_PROPS = [
+  "name",
+  "label",
+  "icon",
+  "loading",
+  "style",
+  "tooltip",
+  "disabled",
+  "type",
+];
 
 /**
  * @typedef {import("../utils").Tooltip} Tooltip
@@ -58,7 +83,7 @@ export class Button extends Component {
         type={this.type || "button"}
         style={Style.assign(
           {
-            p: !this.label && "2rem!",
+            p: !this.label && "$spacing!",
             tooltip: typeof this.tooltip === "object" && this.tooltip?.position,
           },
           variantToStyle(this.styleObj?.variant),
@@ -99,10 +124,14 @@ export function variantToStyle(variant) {
     default: {
       let raw = false,
         outlined = false;
-      if (variant.startsWith("raw ")) ((raw = true), (variant = variant.slice(4)));
-      else if (variant.endsWith(" raw")) ((raw = true), (variant = variant.slice(0, -4)));
-      else if (variant.startsWith("outlined ")) ((outlined = true), (variant = variant.slice(9)));
-      else if (variant.endsWith(" outlined")) ((outlined = true), (variant = variant.slice(0, -9)));
+      if (variant.startsWith("raw "))
+        ((raw = true), (variant = variant.slice(4)));
+      else if (variant.endsWith(" raw"))
+        ((raw = true), (variant = variant.slice(0, -4)));
+      else if (variant.startsWith("outlined "))
+        ((outlined = true), (variant = variant.slice(9)));
+      else if (variant.endsWith(" outlined"))
+        ((outlined = true), (variant = variant.slice(0, -9)));
       if (raw) return { background: "none", color: variant };
       if (outlined)
         return {

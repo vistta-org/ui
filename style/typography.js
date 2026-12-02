@@ -176,7 +176,7 @@ export default (config, result) => {
     blockquote: {
       "border-left": "$border-size solid $border-color",
       "margin-left": "0",
-      padding: "2rem 4rem",
+      padding: "$spacing calc($spacing * 2)",
 
       "p:last-child": {
         "margin-bottom": 0,

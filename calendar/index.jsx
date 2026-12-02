@@ -5,8 +5,27 @@ import Carousel from "../carousel";
 import { Style, style as globalStyle } from "../utils";
 
 const DEFAULT_DATE = new DateTime([1996, 0, 14]); // Sunday, 14 January 1996 00:00:00
-const WEEKDAY_TO_INDEX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
-const HANDLED_PROPS = ["ref", "name", "type", "starting", "date", "controls", "style", "items", "onClick", "onDblClick"];
+const WEEKDAY_TO_INDEX = {
+  sun: 0,
+  mon: 1,
+  tue: 2,
+  wed: 3,
+  thu: 4,
+  fri: 5,
+  sat: 6,
+};
+const HANDLED_PROPS = [
+  "ref",
+  "name",
+  "type",
+  "starting",
+  "date",
+  "controls",
+  "style",
+  "items",
+  "onClick",
+  "onDblClick",
+];
 
 /**
  * @typedef {"month"|"week"|"day"} CalendarType
@@ -72,14 +91,29 @@ export default class Calendar extends Component {
         />
       );
     const date = new DateTime(this.date);
-    if (offset < 0) for (let i = 0; i > offset; i--) date.previous(/** @type {any} */ (this.type));
-    else for (let i = 0; i < offset; i++) date.next(/** @type {any} */ (this.type));
-    return <View type={this.type} date={date} items={this.items} starting={this.starting} />;
+    if (offset < 0)
+      for (let i = 0; i > offset; i--)
+        date.previous(/** @type {any} */ (this.type));
+    else
+      for (let i = 0; i < offset; i++)
+        date.next(/** @type {any} */ (this.type));
+    return (
+      <View
+        type={this.type}
+        date={date}
+        items={this.items}
+        starting={this.starting}
+      />
+    );
   }
 
   #onChange(event) {
-    const date = new DateTime(this.date)[event.index < 0 ? "previous" : "next"](this.type);
-    const calEvent = /** @type {any} */ (new CustomEvent("change", { cancelable: true }));
+    const date = new DateTime(this.date)[event.index < 0 ? "previous" : "next"](
+      this.type,
+    );
+    const calEvent = /** @type {any} */ (
+      new CustomEvent("change", { cancelable: true })
+    );
     calEvent.date = date;
     this.#main.dispatchEvent(calEvent);
     if (calEvent.defaultPrevented) {
@@ -98,7 +132,9 @@ export default class Calendar extends Component {
   }
 
   select(day) {
-    const event = /** @type {any} */ (new CustomEvent("change", { cancelable: true }));
+    const event = /** @type {any} */ (
+      new CustomEvent("change", { cancelable: true })
+    );
     event.date = new DateTime(day);
     this.#main.dispatchEvent(event);
     if (event.defaultPrevented) return;
@@ -126,9 +162,19 @@ export default class Calendar extends Component {
       >
         <div style="col:full; container:center; gap:0; p:1rem 1rem 0">
           {this.controls === "all" && (
-            <Button style={{ variant: "raw", col: "auto", mr: "11rem" }} icon="e5cb" onClick={this.previous.bind(this)} />
+            <Button
+              style={{ variant: "raw", col: "auto", mr: "11rem" }}
+              icon="e5cb"
+              onClick={this.previous.bind(this)}
+            />
           )}
-          <h5 style={["col", "text:center", this.controls === "all" && " pt:2rem"]}>
+          <h5
+            style={[
+              "col",
+              "text:center",
+              this.controls === "all" && " pt:$spacing",
+            ]}
+          >
             {formatDate(this.date, {
               locales: "en-US",
               month: "long",
@@ -137,8 +183,16 @@ export default class Calendar extends Component {
           </h5>
           {this.controls === "all" && (
             <>
-              <Button style={{ variant: "raw", col: "auto" }} icon="e8df" onClick={this.select.bind(this, new DateTime())} />
-              <Button style={{ variant: "raw", col: "auto", ml: "1rem" }} icon="e5cc" onClick={this.next.bind(this)} />
+              <Button
+                style={{ variant: "raw", col: "auto" }}
+                icon="e8df"
+                onClick={this.select.bind(this, new DateTime())}
+              />
+              <Button
+                style={{ variant: "raw", col: "auto", ml: "1rem" }}
+                icon="e5cc"
+                onClick={this.next.bind(this)}
+              />
             </>
           )}
         </div>
@@ -148,7 +202,7 @@ export default class Calendar extends Component {
               const date = DEFAULT_DATE.clone();
               date.day += (i + (WEEKDAY_TO_INDEX[this.starting] ?? 1)) % 7;
               return (
-                <div style="col:default; p: 2rem 0; text:center; text-transform: uppercase">
+                <div style="col:default; p: $spacing 0; text:center; text-transform: uppercase">
                   {date.format({
                     locales: "en-US",
                     weekday: "short",
@@ -157,7 +211,7 @@ export default class Calendar extends Component {
               );
             })
           ) : (
-            <div style="col:default; p: 2rem 0; text:center; text-transform: uppercase">
+            <div style="col:default; p: $spacing 0; text:center; text-transform: uppercase">
               {this.date.format({
                 locales: "en-US",
                 weekday: "long",
@@ -189,7 +243,13 @@ class View extends Component {
     const weekStartIndex = WEEKDAY_TO_INDEX[this.starting] ?? 1;
     if (this.type === "day")
       body.push(
-        <Day type={this.type} date={this.date} items={this.items} onClick={this.onClick} onDblClick={this.onDblClick} />,
+        <Day
+          type={this.type}
+          date={this.date}
+          items={this.items}
+          onClick={this.onClick}
+          onDblClick={this.onDblClick}
+        />,
       );
     else if (this.type === "week") {
       let delta = weekStartIndex - this.date.weekday;
@@ -198,25 +258,50 @@ class View extends Component {
         const day = this.date.clone();
         day.day += delta + i;
         body.push(
-          <Day type={this.type} date={day} items={this.items} onClick={this.onClick} onDblClick={this.onDblClick} />,
+          <Day
+            type={this.type}
+            date={day}
+            items={this.items}
+            onClick={this.onClick}
+            onDblClick={this.onDblClick}
+          />,
         );
       }
     } else {
-      const lastDayFromPreviousMonth = new DateTime([this.date.year, this.date.month, 0]).day;
+      const lastDayFromPreviousMonth = new DateTime([
+        this.date.year,
+        this.date.month,
+        0,
+      ]).day;
       for (
-        let i = 0, len = (new DateTime([this.date.year, this.date.month, 1]).weekday - weekStartIndex + 7) % 7;
+        let i = 0,
+          len =
+            (new DateTime([this.date.year, this.date.month, 1]).weekday -
+              weekStartIndex +
+              7) %
+            7;
         i < len;
         i++
       )
         body.push(
           <Day
             type={this.type}
-            date={new DateTime([this.date.year, this.date.month - 1, lastDayFromPreviousMonth - len + 1 + i])}
+            date={
+              new DateTime([
+                this.date.year,
+                this.date.month - 1,
+                lastDayFromPreviousMonth - len + 1 + i,
+              ])
+            }
             items={this.items}
             disabled
           />,
         );
-      for (let i = 1; i <= new DateTime([this.date.year, this.date.month + 1, 0]).day; i++)
+      for (
+        let i = 1;
+        i <= new DateTime([this.date.year, this.date.month + 1, 0]).day;
+        i++
+      )
         body.push(
           <Day
             type={this.type}
@@ -228,7 +313,12 @@ class View extends Component {
         );
       for (let i = 1, len = 42 - body.length; i <= len; i++)
         body.push(
-          <Day type={this.type} date={new DateTime([this.date.year, this.date.month + 1, i])} items={this.items} disabled />,
+          <Day
+            type={this.type}
+            date={new DateTime([this.date.year, this.date.month + 1, i])}
+            items={this.items}
+            disabled
+          />,
         );
     }
     return (
@@ -258,9 +348,12 @@ class Day extends Component {
           flex: "none",
           container: "default",
           paddingTop: "5rem",
-          height: this.type === "week" || this.type === "day" ? "100%" : 100 / 6 + "%",
+          height:
+            this.type === "week" || this.type === "day"
+              ? "100%"
+              : 100 / 6 + "%",
           width: this.type === "day" ? "100%" : 100 / 7 + "%",
-          gap: this.type === "month" ? ".5rem" : "2rem",
+          gap: this.type === "month" ? "calc($spacing / 4)" : "$spacing",
           border: "top",
           ":not(:nth-child(7n))": { border: this.type !== "day" && "right" },
           text: "left",
@@ -297,5 +390,9 @@ class Day extends Component {
 
 function isToday(date) {
   const today = new DateTime();
-  return date.year === today.year && date.month === today.month && date.day === today.day;
+  return (
+    date.year === today.year &&
+    date.month === today.month &&
+    date.day === today.day
+  );
 }

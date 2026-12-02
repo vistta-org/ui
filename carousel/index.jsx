@@ -2,7 +2,15 @@ import { Component, Ref } from "@vistta/js";
 import Button from "../button";
 import { Style, style as globalStyle } from "../utils";
 
-const HANDLED_PROPS = ["ref", "style", "items", "active", "controls", "renderOffset", "direction"];
+const HANDLED_PROPS = [
+  "ref",
+  "style",
+  "items",
+  "active",
+  "controls",
+  "renderOffset",
+  "direction",
+];
 
 /**
  * @typedef {Omit<JSX.EventHandlers, "onChange"> & {
@@ -94,9 +102,15 @@ export default class Carousel extends Component {
   #registerBody(body) {
     this.#body = body;
     const init = () => {
-      const count = this.#isVirtual ? 3 : Array.isArray(this.items) ? this.items.length : 0;
+      const count = this.#isVirtual
+        ? 3
+        : Array.isArray(this.items)
+          ? this.items.length
+          : 0;
       if (!body[this.#sizeProp] || !count) return false;
-      body[this.#scrollProp] = this.#isVirtual ? body[this.#sizeProp] : this.index * body[this.#sizeProp];
+      body[this.#scrollProp] = this.#isVirtual
+        ? body[this.#sizeProp]
+        : this.index * body[this.#sizeProp];
       return true;
     };
     if (init()) return;
@@ -107,7 +121,9 @@ export default class Carousel extends Component {
   #navigate(direction) {
     const item = this.#itemAt(direction);
     if (item == null) return;
-    const event = /** @type {any} */ (new CustomEvent("change", { cancelable: true }));
+    const event = /** @type {any} */ (
+      new CustomEvent("change", { cancelable: true })
+    );
     event.item = item;
     event.index = this.index + direction;
     this.#main?.dispatchEvent(event);
@@ -128,18 +144,26 @@ export default class Carousel extends Component {
       const page = Math.round(body[this.#scrollProp] / size);
       if (page === 1) return;
       this.#navigate(page === 0 ? -1 : 1);
-      body.scrollTo({ [this.#isVertical ? "top" : "left"]: size, behavior: "instant" });
+      body.scrollTo({
+        [this.#isVertical ? "top" : "left"]: size,
+        behavior: "instant",
+      });
     } else {
       const page = Math.round(body[this.#scrollProp] / size);
       if (page === this.index) return;
       const item = this.items[page];
       if (item == null) return;
-      const event = /** @type {any} */ (new CustomEvent("change", { cancelable: true }));
+      const event = /** @type {any} */ (
+        new CustomEvent("change", { cancelable: true })
+      );
       event.item = item;
       event.index = page;
       this.#main?.dispatchEvent(event);
       if (event.defaultPrevented) {
-        body.scrollTo({ [this.#isVertical ? "top" : "left"]: this.index * size, behavior: "instant" });
+        body.scrollTo({
+          [this.#isVertical ? "top" : "left"]: this.index * size,
+          behavior: "instant",
+        });
         return;
       }
       this.active = page;
@@ -150,9 +174,15 @@ export default class Carousel extends Component {
     if (!this.#body || !this.hasNext) return;
     const size = this.#body[this.#sizeProp];
     if (this.#isVirtual) {
-      this.#body.scrollTo({ [this.#isVertical ? "top" : "left"]: size * 2, behavior: "smooth" });
+      this.#body.scrollTo({
+        [this.#isVertical ? "top" : "left"]: size * 2,
+        behavior: "smooth",
+      });
     } else {
-      this.#body.scrollTo({ [this.#isVertical ? "top" : "left"]: (this.index + 1) * size, behavior: "smooth" });
+      this.#body.scrollTo({
+        [this.#isVertical ? "top" : "left"]: (this.index + 1) * size,
+        behavior: "smooth",
+      });
     }
   }
 
@@ -160,9 +190,15 @@ export default class Carousel extends Component {
     if (!this.#body || !this.hasPrev) return;
     const size = this.#body[this.#sizeProp];
     if (this.#isVirtual) {
-      this.#body.scrollTo({ [this.#isVertical ? "top" : "left"]: 0, behavior: "smooth" });
+      this.#body.scrollTo({
+        [this.#isVertical ? "top" : "left"]: 0,
+        behavior: "smooth",
+      });
     } else {
-      this.#body.scrollTo({ [this.#isVertical ? "top" : "left"]: (this.index - 1) * size, behavior: "smooth" });
+      this.#body.scrollTo({
+        [this.#isVertical ? "top" : "left"]: (this.index - 1) * size,
+        behavior: "smooth",
+      });
     }
   }
 
@@ -193,7 +229,13 @@ export default class Carousel extends Component {
         tabIndex={0}
         onKeyDown={this.#onKeyDown.bind(this)}
         style={Style.assign(
-          { position: "relative", height: "100%", width: "100%", outline: "none", overflow: "clip" },
+          {
+            position: "relative",
+            height: "100%",
+            width: "100%",
+            outline: "none",
+            overflow: "clip",
+          },
           this.globalStyle.carousel || {},
           this.style,
         )}
@@ -221,11 +263,13 @@ export default class Carousel extends Component {
               <Panel carousel={this} offset={1} key="next" />
             </>
           ) : (
-            this.items.map((_, i) => <Panel carousel={this} offset={i - this.index} key={i} />)
+            this.items.map((_, i) => (
+              <Panel carousel={this} offset={i - this.index} key={i} />
+            ))
           )}
         </div>
         {this.controls === "all" && (
-          <div style="position:absolute; inset:auto 0 1rem 0; z-index:10; display:flex; justify-content:center; align-items:center; gap:2rem; pointer-events:none">
+          <div style="position:absolute; inset:auto 0 1rem 0; z-index:10; display:flex; justify-content:center; align-items:center; gap:$spacing; pointer-events:none">
             <Button
               icon="e408"
               onClick={() => this.previous()}

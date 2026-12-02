@@ -1,7 +1,7 @@
 export default (_, result) =>
   Object.assign(result, {
     "input, textarea, [role='input']": {
-      padding: "2rem",
+      padding: "$spacing",
       height: "10rem",
       color: "default",
       background: "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
@@ -32,7 +32,7 @@ export default (_, result) =>
     },
 
     "select, [role='select']": {
-      padding: "2rem 4rem",
+      padding: "$spacing calc($spacing * 2)",
       "line-height": "1.4",
       cursor: "pointer",
       background: "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
@@ -53,7 +53,7 @@ export default (_, result) =>
       },
 
       option: {
-        padding: "2rem 6rem 2rem 2rem",
+        padding: "$spacing calc($spacing * 3) $spacing $spacing",
         "accent-color": "$primary-color",
         color: "default",
         background: "default",
@@ -66,7 +66,7 @@ export default (_, result) =>
 
         "&::checkmark": {
           position: "absolute",
-          right: "2rem",
+          right: "$spacing",
         },
       },
 
@@ -96,8 +96,8 @@ export default (_, result) =>
         "font-size": "$font-size-small",
 
         "&::file-selector-button ": {
-          padding: "2rem 4rem",
-          "margin-right": "4rem",
+          padding: "$spacing calc($spacing * 2)",
+          "margin-right": "calc($spacing * 2)",
           background: "none",
           "font-size": "$font-size",
           border: "$border-size solid transparent",
@@ -122,7 +122,7 @@ export default (_, result) =>
       },
 
       "&[type='submit']": {
-        padding: "2rem 6rem",
+        padding: "$spacing calc($spacing * 3)",
         cursor: "pointer",
 
         disabled: {
@@ -137,7 +137,8 @@ export default (_, result) =>
         width: "100%",
         padding: "0",
         height: "2rem",
-        background: "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
+        background:
+          "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
         border: "$border-size solid $border-color",
         cursor: "pointer",
 
@@ -160,9 +161,10 @@ export default (_, result) =>
         cursor: "pointer",
       },
 
-      "&[type='number']::-webkit-inner-spin-button, &[type='number']::-webkit-outer-spin-button": {
-        height: "auto",
-      },
+      "&[type='number']::-webkit-inner-spin-button, &[type='number']::-webkit-outer-spin-button":
+        {
+          height: "auto",
+        },
 
       "&[type='search']": {
         "-webkit-appearance": "textfield",

@@ -30,7 +30,7 @@ export default class Card extends Component {
           {
             position: "relative",
             container: "default",
-            padding: "2rem",
+            padding: "$spacing",
             background: "default",
             radius: "rounded",
             border: "default",

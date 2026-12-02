@@ -43,7 +43,17 @@ import Select from "./select";
  * @typedef {StandardInputProps | NumberInputProps | CheckInputProps | ToggleInputProps | SelectInputProps | RichInputProps | ColorInputProps} InputProps
  */
 
-const TEXT_BASED = ["text", "password", "email", "url", "tel", "search", "textarea", "rich", "richtext"];
+const TEXT_BASED = [
+  "text",
+  "password",
+  "email",
+  "url",
+  "tel",
+  "search",
+  "textarea",
+  "rich",
+  "richtext",
+];
 
 /**
  * @extends {Component<InputProps>}
@@ -70,12 +80,19 @@ class Input extends Component {
 
   onConnect() {
     // @ts-ignore - narrowed by type check above
-    if ((this.type === "checkbox" || this.type === "radio") && this.indeterminate) this.#node.indeterminate = true;
+    if (
+      (this.type === "checkbox" || this.type === "radio") &&
+      this.indeterminate
+    )
+      this.#node.indeterminate = true;
   }
 
   onUpdate() {
     // @ts-ignore - narrowed by type check above
-    if ((this.type === "checkbox" || this.type === "radio") && this.indeterminate !== this.#node.indeterminate) {
+    if (
+      (this.type === "checkbox" || this.type === "radio") &&
+      this.indeterminate !== this.#node.indeterminate
+    ) {
       // @ts-ignore - narrowed by type check above
       this.#node.indeterminate = this.indeterminate;
     }
@@ -167,17 +184,31 @@ class Input extends Component {
         id={this.id}
         name={this.name}
         aria-label={this.label}
-        type={this.type === "switch" || this.type === "toggle" ? "checkbox" : this.type}
-        role={this.type === "switch" || this.type === "toggle" ? this.type : undefined}
+        type={
+          this.type === "switch" || this.type === "toggle"
+            ? "checkbox"
+            : this.type
+        }
+        role={
+          this.type === "switch" || this.type === "toggle"
+            ? this.type
+            : undefined
+        }
         // @ts-ignore - narrowed by type check above
         placeholder={this.placeholder || " "}
         value={
-          this.type === "checkbox" || this.type === "radio" || this.type === "switch" || this.type === "toggle"
+          this.type === "checkbox" ||
+          this.type === "radio" ||
+          this.type === "switch" ||
+          this.type === "toggle"
             ? undefined
             : this.value
         }
         checked={
-          this.type === "checkbox" || this.type === "radio" || this.type === "switch" || this.type === "toggle"
+          this.type === "checkbox" ||
+          this.type === "radio" ||
+          this.type === "switch" ||
+          this.type === "toggle"
             ? this.value
             : undefined
         }
@@ -213,7 +244,9 @@ class Input extends Component {
   get #style() {
     const style = {
       position: "relative",
-      background: this.readonly ? "none" : "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
+      background: this.readonly
+        ? "none"
+        : "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
       container: "default",
       alignItems: this.type !== "rich" && this.type !== "richtext" && "center",
       gap: "0",
@@ -221,9 +254,10 @@ class Input extends Component {
       radius: "rounded",
       cursor: TEXT_BASED.includes(this.type) && "text",
       $placeholderColor: "transparent",
-      ":has(input:focus, textarea:focus, [role=input]:focus, [role=select][aria-expanded])": {
-        $placeholderColor: "shade($neutral-color, 35%)",
-      },
+      ":has(input:focus, textarea:focus, [role=input]:focus, [role=select][aria-expanded])":
+        {
+          $placeholderColor: "shade($neutral-color, 35%)",
+        },
       ":has([role=select])": {
         cursor: "pointer",
       },
@@ -265,25 +299,40 @@ class Input extends Component {
       }
     );
 
-    if (this.type === "radio" || this.type === "checkbox" || this.type === "switch" || this.type === "toggle") {
+    if (
+      this.type === "radio" ||
+      this.type === "checkbox" ||
+      this.type === "switch" ||
+      this.type === "toggle"
+    ) {
       style.padding = "0";
       style.border = "none";
       style.background = "none";
 
       input.col = "auto";
       input[
-        this.styleObj?.variant !== "inverted" && this.styleObj?.variant !== "primary inverted"
+        this.styleObj?.variant !== "inverted" &&
+        this.styleObj?.variant !== "primary inverted"
           ? "margin-left"
           : "margin-right"
       ] = "1rem";
-      if (this.styleObj?.variant === "inverted" || this.styleObj?.variant === "primary inverted") input.order = "-1";
+      if (
+        this.styleObj?.variant === "inverted" ||
+        this.styleObj?.variant === "primary inverted"
+      )
+        input.order = "-1";
       if (this.label) {
-        style["> label"] = { width: "auto", background: "transparent", userSelect: "none" };
+        style["> label"] = {
+          width: "auto",
+          background: "transparent",
+          userSelect: "none",
+        };
       }
 
       if (this.type === "radio" || this.type === "checkbox") {
         input.accentColor =
-          this.styleObj?.variant === "primary" || this.styleObj?.variant === "primary inverted"
+          this.styleObj?.variant === "primary" ||
+          this.styleObj?.variant === "primary inverted"
             ? "$primary-color"
             : "$fore-color";
         input.scale = "1.35";
@@ -299,7 +348,8 @@ class Input extends Component {
         input.transition = "background $duration ease-in-out";
         input["&:checked"] = {
           background:
-            this.styleObj?.variant === "primary" || this.styleObj?.variant === "primary inverted"
+            this.styleObj?.variant === "primary" ||
+            this.styleObj?.variant === "primary inverted"
               ? "$primary-color"
               : "$fore-color",
         };
@@ -319,13 +369,17 @@ class Input extends Component {
         };
       }
     } else if (this.label) {
-      const animate = !(this.styleObj?.variant === "basic" || this.readonly || this.type === "color");
-      input.padding = "2rem 4rem";
+      const animate = !(
+        this.styleObj?.variant === "basic" ||
+        this.readonly ||
+        this.type === "color"
+      );
+      input.padding = "$spacing calc($spacing * 2)";
       input.marginTop = "4rem";
-      input.height = "10rem";
+      input.height = "calc(6rem + calc($spacing * 2))";
       style["> label"] = {
         position: "absolute",
-        top: !animate ? ".5rem" : "4rem",
+        top: !animate ? ".5rem" : "calc($spacing + 2rem)",
         left: "1rem",
         width: "calc(100% - 2rem)",
         padding: "0 1rem",

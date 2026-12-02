@@ -80,14 +80,21 @@ export class CustomGlobalDialogs extends Component {
       for (let i = 0, len = VARIANTS.length; i < len; i++) {
         if (!alert[VARIANTS[i]]) continue;
         alert.message = alert[VARIANTS[i]];
-        alert.type = /** @type {"success"|"error"|"info"|"warning"} */ (VARIANTS[i]);
+        alert.type = /** @type {"success"|"error"|"info"|"warning"} */ (
+          VARIANTS[i]
+        );
         count++;
       }
       if (count > 1) throw new Error("Alert can only have one variant type.");
       alert.key = `${new Date().getTime()}`;
       if (alert.type !== "error")
-        setTimeout(() => (this.alerts = this.alerts.filter((a) => a !== alert)), alert.timeout ?? 5000);
-      else alert.close = () => (this.alerts = this.alerts.filter((a) => a !== alert));
+        setTimeout(
+          () => (this.alerts = this.alerts.filter((a) => a !== alert)),
+          alert.timeout ?? 5000,
+        );
+      else
+        alert.close = () =>
+          (this.alerts = this.alerts.filter((a) => a !== alert));
       this.alerts = [...this.alerts, alert];
     };
     /** @param {string | ConfirmDialogOptions} message */
@@ -95,14 +102,24 @@ export class CustomGlobalDialogs extends Component {
       new Promise((resolve) => {
         if (typeof message === "string") message = { message };
         else if (!message || typeof message !== "object") return;
-        this.confirm = { ...message, callback: (v) => ((this.confirm = null), resolve(v)) };
+        this.confirm = {
+          ...message,
+          callback: (v) => ((this.confirm = null), resolve(v)),
+        };
       });
     /** @param {string | PromptDialogOptions} prompt @param {PromptDialogField[]} [fields] */
     appWindow.prompt = (prompt, fields) =>
       new Promise((resolve) => {
         if (typeof prompt === "string") prompt = { message: prompt, fields };
         if (!prompt.fields)
-          prompt.fields = [{ name: "default", type: "text", label: prompt.labels?.field || "", value: prompt.value || "" }];
+          prompt.fields = [
+            {
+              name: "default",
+              type: "text",
+              label: prompt.labels?.field || "",
+              value: prompt.value || "",
+            },
+          ];
         this.prompt = {
           ...prompt,
           callback: (values) => {
@@ -144,7 +161,8 @@ export class CustomGlobalDialogs extends Component {
                 onClick: () => this.confirm.callback(false),
               },
               {
-                label: this.confirm.labels?.submit || this.confirm.submit || "OK",
+                label:
+                  this.confirm.labels?.submit || this.confirm.submit || "OK",
                 onClick: () => this.confirm.callback(true),
               },
             ]}
@@ -169,10 +187,18 @@ export class CustomGlobalDialogs extends Component {
             ]}
             open
           >
-            {this.prompt.message && <div style="col:full; p:0 2rem">{this.prompt.message}</div>}
-            <Form ref={(ref) => (this.prompt.form = ref)} style="display:contents">
+            {this.prompt.message && (
+              <div style="col:full; p:0 $spacing">{this.prompt.message}</div>
+            )}
+            <Form
+              ref={(ref) => (this.prompt.form = ref)}
+              style="display:contents"
+            >
               {this.prompt.fields.map((input) => (
-                <Input {...input} style={Style.assign({ col: "full" }, input.style)} />
+                <Input
+                  {...input}
+                  style={Style.assign({ col: "full" }, input.style)}
+                />
               ))}
             </Form>
           </Modal>

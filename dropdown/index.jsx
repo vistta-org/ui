@@ -95,17 +95,30 @@ class Dropdown extends Component {
           {...(this.button || {})}
           ref={Ref.forward(this.ref, this.button?.ref, this.#button)}
           label={this.label || this.button?.label}
-          icon={this.loading || this.button?.loading ? "loading" : this.icon || this.button?.icon}
+          icon={
+            this.loading || this.button?.loading
+              ? "loading"
+              : this.icon || this.button?.icon
+          }
           loading={this.loading || this.button?.loading}
-          disabled={this.disabled || this.button?.disabled || this.loading || this.button?.loading}
+          disabled={
+            this.disabled ||
+            this.button?.disabled ||
+            this.loading ||
+            this.button?.loading
+          }
           hidden={this.hidden ?? this.button?.hidden}
           style={Style.assign(
             {
-              p: !(this.label || this.button?.label) && "2rem!",
-              variant: /** @type {any} */ this.buttonStyleObj?.variant || this.styleObj?.variant,
+              p: !(this.label || this.button?.label) && "$spacing!",
+              variant:
+                /** @type {any} */ this.buttonStyleObj?.variant ||
+                this.styleObj?.variant,
             },
             iconToStyle(
-              this.loading || this.button?.loading ? "loading" : this.icon || this.button?.icon,
+              this.loading || this.button?.loading
+                ? "loading"
+                : this.icon || this.button?.icon,
               !(this.label || this.button?.label),
             ),
             /** @type {any} */ (this.globalStyle.dropdown)?.button || {},
@@ -114,7 +127,12 @@ class Dropdown extends Component {
           onClick={(e) => {
             this.button?.onClick?.(e);
             this.onClick?.(e);
-            if (this.trigger === "click" && !this.#preventClose && !e.defaultPrevented) this.#setVisible(!this.visible);
+            if (
+              this.trigger === "click" &&
+              !this.#preventClose &&
+              !e.defaultPrevented
+            )
+              this.#setVisible(!this.visible);
           }}
           onMouseEnter={
             this.trigger === "hover"
@@ -131,7 +149,10 @@ class Dropdown extends Component {
               ? (e) => (
                   this.button?.onMouseLeave?.(e),
                   this.onMouseLeave?.(e),
-                  (this.#timeout = setTimeout(() => this.#setVisible(false), 100))
+                  (this.#timeout = setTimeout(
+                    () => this.#setVisible(false),
+                    100,
+                  ))
                 )
               : (e) => (this.button?.onMouseLeave?.(e), this.onMouseLeave?.(e))
           }
@@ -148,10 +169,12 @@ class Dropdown extends Component {
           }
           style={Style.assign(
             {
-              ...this.#button(this.styleObj?.align || "bottom", { gap: "2rem" }),
+              ...this.#button(this.styleObj?.align || "bottom", {
+                gap: "$spacing!",
+              }),
               container: "default",
-              gap: "1rem",
-              padding: "1rem",
+              gap: "calc($spacing / 2)",
+              padding: "calc($spacing / 2)",
               "> *": { col: "full", text: "left" },
               height: this.styleObj?.height,
               width: this.styleObj?.width || `min-content`,
@@ -172,10 +195,22 @@ class Dropdown extends Component {
                   {...props}
                   onOpen={() => (this.#preventClose = true)}
                   onClose={() => (this.#preventClose = false)}
-                  style={Style.assign({ variant: this.styleObj?.variant }, props.style)}
+                  style={Style.assign(
+                    { variant: this.styleObj?.variant },
+                    props.style,
+                  )}
                 />,
               ];
-            return [...acc, <Button {...props} style={Style.assign({ variant: this.styleObj?.variant }, props.style)} />];
+            return [
+              ...acc,
+              <Button
+                {...props}
+                style={Style.assign(
+                  { variant: this.styleObj?.variant },
+                  props.style,
+                )}
+              />,
+            ];
           }, [])}
         </Popover>
       </>
