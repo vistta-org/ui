@@ -79,18 +79,16 @@ class Input extends Component {
   }
 
   onConnect() {
-    // @ts-ignore - narrowed by type check above
     if (
-      (this.type === "checkbox" || this.type === "radio") &&
+      (this.type === "checkbox" || this.type === "radio") && // @ts-ignore - narrowed by type check above
       this.indeterminate
     )
       this.#node.indeterminate = true;
   }
 
   onUpdate() {
-    // @ts-ignore - narrowed by type check above
     if (
-      (this.type === "checkbox" || this.type === "radio") &&
+      (this.type === "checkbox" || this.type === "radio") && // @ts-ignore - narrowed by type check above
       this.indeterminate !== this.#node.indeterminate
     ) {
       // @ts-ignore - narrowed by type check above
