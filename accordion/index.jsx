@@ -27,7 +27,7 @@ const HANDLED_PROPS = [
  * @property {import("@vistta/js").Ref<HTMLDivElement> | ((element: HTMLDivElement) => void)} [ref] - Ref for the accordion container element.
  * @property {string} [id] - The unique identifier for the accordion element.
  * @property {JSX.Style} [style] - Style object or array of style objects to apply to the accordion container.
- * @property {(Omit<AccordionProps, "children" | "icon" | "open" | "iconPosition"> & { content: JSX.Element})[]} items - An array of accordion items to be rendered within the group.
+ * @property {(Omit<AccordionProps, "children" | "icon" | "open" | "iconPosition"> & { children: JSX.Element})[]} items - An array of accordion items to be rendered within the group.
  * @property {number} [open] - The index of the accordion item that should be open by default. Default is -1 (no items open).
  * @property {boolean | string | { code: string | boolean; position: "left" | "right" }} [icon] - Default is "e313". Set to false to disable.
  * @property {boolean} [allowMultipleOpen] - If true, allows multiple accordion items to be open at the same time. Default is false (only one item can be open).
@@ -68,7 +68,7 @@ class Accordion extends Component {
           )}
           {...this.props("style")}
         >
-          {this.items.map(({ content, ...props }, index) => (
+          {this.items.map(({ children, ...props }, index) => (
             <Accordion
               {...props}
               icon={this.icon}
@@ -80,7 +80,7 @@ class Accordion extends Component {
                 })
               }
             >
-              {content}
+              {children}
             </Accordion>
           ))}
         </div>

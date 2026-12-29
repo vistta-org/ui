@@ -2,7 +2,19 @@ import { Component, Ref } from "@vistta/js";
 import Menu from "../../menu";
 import { htmlToMarkdown, markdownToHtml, sanitizeUrl } from "./utils";
 
-const BLOCK_TAGS = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "PRE", "UL", "OL"]);
+const BLOCK_TAGS = new Set([
+  "P",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "BLOCKQUOTE",
+  "PRE",
+  "UL",
+  "OL",
+]);
 const FORMAT_ALLOWED_TAGS = new Set([
   "P",
   "H1",
@@ -58,8 +70,12 @@ class Rich extends Component {
     if (!selection || selection.rangeCount === 0 || !this.#node) return;
 
     const range = selection.getRangeAt(0);
-    const insideStart = range.startContainer === this.#node || this.#node.contains(range.startContainer);
-    const insideEnd = range.endContainer === this.#node || this.#node.contains(range.endContainer);
+    const insideStart =
+      range.startContainer === this.#node ||
+      this.#node.contains(range.startContainer);
+    const insideEnd =
+      range.endContainer === this.#node ||
+      this.#node.contains(range.endContainer);
     if (!insideStart || !insideEnd) return;
 
     this.#savedRange = range.cloneRange();
@@ -69,15 +85,22 @@ class Rich extends Component {
     const selection = window.getSelection();
     if (selection && selection.rangeCount > 0 && this.#node) {
       const range = selection.getRangeAt(0);
-      const insideStart = range.startContainer === this.#node || this.#node.contains(range.startContainer);
-      const insideEnd = range.endContainer === this.#node || this.#node.contains(range.endContainer);
+      const insideStart =
+        range.startContainer === this.#node ||
+        this.#node.contains(range.startContainer);
+      const insideEnd =
+        range.endContainer === this.#node ||
+        this.#node.contains(range.endContainer);
       if (insideStart && insideEnd) return range;
     }
 
     if (!this.#savedRange || !selection || !this.#node) return null;
     const insideStart =
-      this.#savedRange.startContainer === this.#node || this.#node.contains(this.#savedRange.startContainer);
-    const insideEnd = this.#savedRange.endContainer === this.#node || this.#node.contains(this.#savedRange.endContainer);
+      this.#savedRange.startContainer === this.#node ||
+      this.#node.contains(this.#savedRange.startContainer);
+    const insideEnd =
+      this.#savedRange.endContainer === this.#node ||
+      this.#node.contains(this.#savedRange.endContainer);
     if (!insideStart || !insideEnd) return null;
 
     selection.removeAllRanges();
@@ -102,7 +125,10 @@ class Rich extends Component {
 
   #handleChange(event) {
     const target = event?.target;
-    if (target?.tagName === "INPUT" && target.getAttribute("type") === "checkbox") {
+    if (
+      target?.tagName === "INPUT" &&
+      target.getAttribute("type") === "checkbox"
+    ) {
       event.stopPropagation();
       return;
     }
@@ -113,7 +139,10 @@ class Rich extends Component {
   #handleInput() {
     normalizeParagraphBase(this.#node);
     clearTimeout(this.#debounce);
-    this.#debounce = setTimeout(() => this.#node.dispatchEvent(new Event("change", { bubbles: true })), 250);
+    this.#debounce = setTimeout(
+      () => this.#node.dispatchEvent(new Event("change", { bubbles: true })),
+      250,
+    );
     this.#saveSelection();
   }
 
@@ -184,10 +213,13 @@ class Rich extends Component {
         // Indent: wrap this li in a nested list under the previous sibling li
         const prevLi = li.previousElementSibling;
         if (prevLi && prevLi.tagName === "LI") {
-          let nested = prevLi.querySelector(`:scope > ${list.tagName.toLowerCase()}`);
+          let nested = prevLi.querySelector(
+            `:scope > ${list.tagName.toLowerCase()}`,
+          );
           if (!nested) {
             nested = document.createElement(list.tagName.toLowerCase());
-            if (list.hasAttribute("data-task-list")) nested.setAttribute("data-task-list", "true");
+            if (list.hasAttribute("data-task-list"))
+              nested.setAttribute("data-task-list", "true");
             prevLi.appendChild(nested);
           }
           nested.appendChild(li);
@@ -198,11 +230,18 @@ class Rich extends Component {
         const grandparentLi = parentList.parentElement;
         if (grandparentLi?.tagName === "LI") {
           const grandparentList = grandparentLi.parentElement;
-          if (grandparentList && (grandparentList.tagName === "UL" || grandparentList.tagName === "OL")) {
+          if (
+            grandparentList &&
+            (grandparentList.tagName === "UL" ||
+              grandparentList.tagName === "OL")
+          ) {
             // Move trailing siblings into a new nested list
             if (li.nextSibling) {
-              const trailingList = document.createElement(parentList.tagName.toLowerCase());
-              if (parentList.hasAttribute("data-task-list")) trailingList.setAttribute("data-task-list", "true");
+              const trailingList = document.createElement(
+                parentList.tagName.toLowerCase(),
+              );
+              if (parentList.hasAttribute("data-task-list"))
+                trailingList.setAttribute("data-task-list", "true");
               while (li.nextSibling) trailingList.appendChild(li.nextSibling);
               if (trailingList.children.length) li.appendChild(trailingList);
             }
@@ -211,7 +250,8 @@ class Rich extends Component {
               parentList.remove();
               if (
                 !grandparentLi.childNodes.length ||
-                (grandparentLi.childNodes.length === 1 && !grandparentLi.textContent?.trim())
+                (grandparentLi.childNodes.length === 1 &&
+                  !grandparentLi.textContent?.trim())
               ) {
                 grandparentLi.remove();
               }
@@ -303,7 +343,10 @@ class Rich extends Component {
         // Place caret: at start of heading if we inserted before, otherwise at start of new block
         const caretTarget = !hasTextBefore ? block : newBlock;
         const caretRange = document.createRange();
-        const walker = document.createTreeWalker(caretTarget, NodeFilter.SHOW_TEXT);
+        const walker = document.createTreeWalker(
+          caretTarget,
+          NodeFilter.SHOW_TEXT,
+        );
         if (walker.nextNode()) caretRange.setStart(walker.currentNode, 0);
         else caretRange.setStart(caretTarget, 0);
         caretRange.collapse(true);
@@ -343,7 +386,10 @@ class Rich extends Component {
       }
 
       // Remove any checkboxes that came from the extracted content
-      for (const input of afterContent.querySelectorAll("input[type='checkbox']")) input.remove();
+      for (const input of afterContent.querySelectorAll(
+        "input[type='checkbox']",
+      ))
+        input.remove();
       newLi.appendChild(afterContent);
 
       if (!newLi.textContent?.trim() && !newLi.querySelector("br")) {
@@ -400,7 +446,11 @@ class Rich extends Component {
       }
       return;
     }
-    if (!this.#node.contains(range.startContainer) && range.startContainer !== this.#node) return;
+    if (
+      !this.#node.contains(range.startContainer) &&
+      range.startContainer !== this.#node
+    )
+      return;
 
     let line = null;
     let current =
@@ -434,7 +484,10 @@ class Rich extends Component {
               const checkbox = lastLi.querySelector("input[type='checkbox']");
               let caretNode = null;
               let caretOffset = 0;
-              const walker = document.createTreeWalker(lastLi, NodeFilter.SHOW_TEXT);
+              const walker = document.createTreeWalker(
+                lastLi,
+                NodeFilter.SHOW_TEXT,
+              );
               let lastText = null;
               while (walker.nextNode()) lastText = walker.currentNode;
               if (lastText) {
@@ -443,8 +496,14 @@ class Rich extends Component {
               }
 
               // Remove trailing br from lastLi
-              const lastChild = /** @type {Element | null} */ (lastLi.lastChild);
-              if (lastChild?.nodeType === Node.ELEMENT_NODE && lastChild?.tagName === "BR") lastChild.remove();
+              const lastChild = /** @type {Element | null} */ (
+                lastLi.lastChild
+              );
+              if (
+                lastChild?.nodeType === Node.ELEMENT_NODE &&
+                lastChild?.tagName === "BR"
+              )
+                lastChild.remove();
 
               // Move P contents into the li
               while (line.firstChild) lastLi.appendChild(line.firstChild);
@@ -481,7 +540,8 @@ class Rich extends Component {
       moveNodeChildren(paragraph, line, true);
 
       const trailingList = document.createElement(list.tagName.toLowerCase());
-      if (list.hasAttribute("data-task-list")) trailingList.setAttribute("data-task-list", "true");
+      if (list.hasAttribute("data-task-list"))
+        trailingList.setAttribute("data-task-list", "true");
       while (line.nextSibling) trailingList.appendChild(line.nextSibling);
 
       line.remove();
@@ -504,7 +564,8 @@ class Rich extends Component {
     // Convert heading/blockquote/pre to paragraph and merge with previous block
     const paragraph = document.createElement("p");
     moveNodeChildren(paragraph, line, false);
-    if (!paragraph.childNodes.length) paragraph.appendChild(document.createElement("br"));
+    if (!paragraph.childNodes.length)
+      paragraph.appendChild(document.createElement("br"));
     line.replaceWith(paragraph);
 
     const prev = paragraph.previousElementSibling;
@@ -513,7 +574,10 @@ class Rich extends Component {
       if (prev.tagName === "P" || /^H[1-6]$/.test(prev.tagName)) {
         // Remove trailing <br> from prev
         const lastChild = prev.lastChild;
-        if (lastChild?.nodeType === Node.ELEMENT_NODE && /** @type {Element} */ (lastChild).tagName === "BR") {
+        if (
+          lastChild?.nodeType === Node.ELEMENT_NODE &&
+          /** @type {Element} */ (lastChild).tagName === "BR"
+        ) {
           lastChild.remove();
         }
 
@@ -543,13 +607,19 @@ class Rich extends Component {
         const lastLi = prev.querySelector("li:last-child");
         if (lastLi) {
           const lastChild = lastLi.lastChild;
-          if (lastChild?.nodeType === Node.ELEMENT_NODE && /** @type {Element} */ (lastChild).tagName === "BR") {
+          if (
+            lastChild?.nodeType === Node.ELEMENT_NODE &&
+            /** @type {Element} */ (lastChild).tagName === "BR"
+          ) {
             lastChild.remove();
           }
 
           let caretNode = null;
           let caretOffset = 0;
-          const walker = document.createTreeWalker(lastLi, NodeFilter.SHOW_TEXT);
+          const walker = document.createTreeWalker(
+            lastLi,
+            NodeFilter.SHOW_TEXT,
+          );
           let lastText = null;
           while (walker.nextNode()) lastText = walker.currentNode;
           if (lastText) {
@@ -592,7 +662,11 @@ class Rich extends Component {
       let caretOffset = null;
       if (range.collapsed && blocks.length) {
         const anchorBlock = blocks[0];
-        if (anchorBlock && (anchorBlock === range.startContainer || anchorBlock.contains(range.startContainer))) {
+        if (
+          anchorBlock &&
+          (anchorBlock === range.startContainer ||
+            anchorBlock.contains(range.startContainer))
+        ) {
           const offsetRange = document.createRange();
           offsetRange.setStart(anchorBlock, 0);
           offsetRange.setEnd(range.startContainer, range.startOffset);
@@ -606,7 +680,8 @@ class Rich extends Component {
           if (!block) return false;
 
           if (type === "tl") {
-            if (block.tagName === "UL") return block.hasAttribute("data-task-list");
+            if (block.tagName === "UL")
+              return block.hasAttribute("data-task-list");
             return (
               block.tagName === "LI" &&
               block.parentElement?.tagName === "UL" &&
@@ -615,7 +690,8 @@ class Rich extends Component {
           }
 
           if (type === "ul") {
-            if (block.tagName === "UL") return !block.hasAttribute("data-task-list");
+            if (block.tagName === "UL")
+              return !block.hasAttribute("data-task-list");
             return (
               block.tagName === "LI" &&
               block.parentElement?.tagName === "UL" &&
@@ -625,7 +701,9 @@ class Rich extends Component {
 
           if (type === "ol") {
             if (block.tagName === "OL") return true;
-            return block.tagName === "LI" && block.parentElement?.tagName === "OL";
+            return (
+              block.tagName === "LI" && block.parentElement?.tagName === "OL"
+            );
           }
 
           return block.tagName === type.toUpperCase();
@@ -645,7 +723,10 @@ class Rich extends Component {
             preRef = extractLIsFromList(liBlocks);
             for (const li of liBlocks) {
               const cloned = li.cloneNode(true);
-              for (const input of cloned.querySelectorAll("input[type='checkbox']")) input.remove();
+              for (const input of cloned.querySelectorAll(
+                "input[type='checkbox']",
+              ))
+                input.remove();
               lines.push((cloned.textContent || "").replace(/\n+$/g, ""));
             }
           }
@@ -654,7 +735,10 @@ class Rich extends Component {
             if (block.tagName === "UL" || block.tagName === "OL") {
               for (const item of Array.from(block.children)) {
                 const cloned = item.cloneNode(true);
-                for (const input of cloned.querySelectorAll("input[type='checkbox']")) input.remove();
+                for (const input of cloned.querySelectorAll(
+                  "input[type='checkbox']",
+                ))
+                  input.remove();
                 lines.push((cloned.textContent || "").replace(/\n+$/g, ""));
               }
               continue;
@@ -702,7 +786,10 @@ class Rich extends Component {
           let nodeOffset = 0;
           let remaining = typeof caretOffset === "number" ? caretOffset : 0;
           let lastTextNode = null;
-          const walker = document.createTreeWalker(firstTarget, NodeFilter.SHOW_TEXT);
+          const walker = document.createTreeWalker(
+            firstTarget,
+            NodeFilter.SHOW_TEXT,
+          );
           while (walker.nextNode()) {
             const contentLength = walker.currentNode.textContent?.length || 0;
             if (!contentLength) continue;
@@ -736,7 +823,9 @@ class Rich extends Component {
       const targetType = active ? "p" : type;
       if (targetType === "ul" || targetType === "ol" || targetType === "tl") {
         if (blocks.length) {
-          const list = document.createElement(targetType === "ol" ? "ol" : "ul");
+          const list = document.createElement(
+            targetType === "ol" ? "ol" : "ul",
+          );
           if (targetType === "tl") list.setAttribute("data-task-list", "true");
 
           // Group consecutive LI blocks from the same parent for batch extraction
@@ -747,13 +836,15 @@ class Rich extends Component {
             // All blocks are LIs — extract from parent and re-wrap in new list type
             const ref = extractLIsFromList(liBlocks);
             if (ref) ref.parentNode.insertBefore(list, ref);
-            else if (liBlocks[0].parentElement) liBlocks[0].parentElement.appendChild(list);
+            else if (liBlocks[0].parentElement)
+              liBlocks[0].parentElement.appendChild(list);
             else this.#node.appendChild(list);
 
             for (const li of liBlocks) {
               const newLi = document.createElement("li");
               // Remove old checkboxes
-              for (const input of li.querySelectorAll("input[type='checkbox']")) input.remove();
+              for (const input of li.querySelectorAll("input[type='checkbox']"))
+                input.remove();
               if (targetType === "tl") {
                 const checkbox = document.createElement("input");
                 checkbox.setAttribute("type", "checkbox");
@@ -769,7 +860,10 @@ class Rich extends Component {
             for (const block of blocks) {
               if (block.tagName === "LI") {
                 const newLi = document.createElement("li");
-                for (const input of block.querySelectorAll("input[type='checkbox']")) input.remove();
+                for (const input of block.querySelectorAll(
+                  "input[type='checkbox']",
+                ))
+                  input.remove();
                 if (targetType === "tl") {
                   const checkbox = document.createElement("input");
                   checkbox.setAttribute("type", "checkbox");
@@ -859,9 +953,11 @@ class Rich extends Component {
           for (const li of liBlocks) {
             const target = document.createElement(tagName);
             // Remove checkboxes from extracted content
-            for (const input of li.querySelectorAll("input[type='checkbox']")) input.remove();
+            for (const input of li.querySelectorAll("input[type='checkbox']"))
+              input.remove();
             moveNodeChildren(target, li, true);
-            if (!target.childNodes.length) target.appendChild(document.createElement("br"));
+            if (!target.childNodes.length)
+              target.appendChild(document.createElement("br"));
             if (ref) parent.insertBefore(target, ref);
             else parent.appendChild(target);
             if (!firstTarget) firstTarget = target;
@@ -905,14 +1001,20 @@ class Rich extends Component {
       if (firstTarget) {
         // For task list items, place caret after the checkbox
         const isTaskListTarget =
-          (targetType === "tl" || targetType === "ul" || targetType === "ol") && firstTarget.tagName === "LI";
-        const taskCheckbox = isTaskListTarget && firstTarget.querySelector("input[type='checkbox']");
+          (targetType === "tl" || targetType === "ul" || targetType === "ol") &&
+          firstTarget.tagName === "LI";
+        const taskCheckbox =
+          isTaskListTarget &&
+          firstTarget.querySelector("input[type='checkbox']");
 
         let textNode = null;
         let nodeOffset = 0;
         let remaining = typeof caretOffset === "number" ? caretOffset : 0;
         let lastTextNode = null;
-        const walker = document.createTreeWalker(firstTarget, NodeFilter.SHOW_TEXT);
+        const walker = document.createTreeWalker(
+          firstTarget,
+          NodeFilter.SHOW_TEXT,
+        );
         while (walker.nextNode()) {
           const contentLength = walker.currentNode.textContent?.length || 0;
           if (!contentLength) continue;
@@ -982,7 +1084,14 @@ class Rich extends Component {
 
     if (type === "b" || type === "i" || type === "u" || type === "s") {
       // execCommand is deprecated; see the paste handler note above for the removal plan
-      const command = type === "b" ? "bold" : type === "i" ? "italic" : type === "u" ? "underline" : "strikeThrough";
+      const command =
+        type === "b"
+          ? "bold"
+          : type === "i"
+            ? "italic"
+            : type === "u"
+              ? "underline"
+              : "strikeThrough";
       document.execCommand(command, false, null);
 
       this.#saveSelection();
@@ -999,8 +1108,10 @@ class Rich extends Component {
     let range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
     const rangeInEditor =
       !!range &&
-      (range.startContainer === this.#node || this.#node.contains(range.startContainer)) &&
-      (range.endContainer === this.#node || this.#node.contains(range.endContainer));
+      (range.startContainer === this.#node ||
+        this.#node.contains(range.startContainer)) &&
+      (range.endContainer === this.#node ||
+        this.#node.contains(range.endContainer));
 
     if (!rangeInEditor) {
       range = document.createRange();
@@ -1106,9 +1217,13 @@ class Rich extends Component {
           contentEditable={!(this.disabled || this.readonly)}
           style={{
             height: "auto",
-            maxHeight: this.format && !this.disabled && !this.readonly ? "calc(100% - 10rem)" : "100%",
+            maxHeight:
+              this.format && !this.disabled && !this.readonly
+                ? "calc(100% - 10rem)"
+                : "100%",
             overflow: "auto",
-            marginTop: this.format && !this.disabled && !this.readonly && "10rem!",
+            marginTop:
+              this.format && !this.disabled && !this.readonly && "10rem!",
             listStylePosition: "inside",
             wordBreak: "break-word",
             "li > ul, li > ol": {
@@ -1272,13 +1387,18 @@ class Rich extends Component {
               inset: "0 1rem auto",
               col: "full",
               width: "calc(100% - 2rem)",
-              background: "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
+              background:
+                "light-dark(shade($back-color, 5%), shade($back-color, 25%))",
               border: "none",
               "> button": {
-                "> dialog": {
-                  width: "12rem",
-                  overflow: "visible",
-                  background: "$back-color",
+                background: "inherit",
+              },
+              "> dialog": {
+                width: "12rem",
+                overflow: "visible",
+                background: "$back-color",
+                "> button": {
+                  background: "none",
                 },
               },
             }}
@@ -1300,7 +1420,8 @@ function normalizeParagraphBase(container) {
     if (child.tagName === "DIV") {
       const paragraph = document.createElement("p");
       while (child.firstChild) paragraph.appendChild(child.firstChild);
-      if (!paragraph.childNodes.length) paragraph.appendChild(document.createElement("br"));
+      if (!paragraph.childNodes.length)
+        paragraph.appendChild(document.createElement("br"));
       child.replaceWith(paragraph);
     }
   }
@@ -1334,7 +1455,8 @@ function normalizeParagraphBase(container) {
   }
 
   for (const child of Array.from(container.children))
-    if (child.tagName === "P" && !child.childNodes.length) child.appendChild(document.createElement("br"));
+    if (child.tagName === "P" && !child.childNodes.length)
+      child.appendChild(document.createElement("br"));
 }
 
 /**
@@ -1354,7 +1476,8 @@ function extractLIsFromList(selectedLIs) {
   const trailing = allItems.slice(lastIdx + 1);
   if (trailing.length) {
     const after = document.createElement(list.tagName.toLowerCase());
-    for (const attr of list.attributes) after.setAttribute(attr.name, attr.value);
+    for (const attr of list.attributes)
+      after.setAttribute(attr.name, attr.value);
     for (const item of trailing) after.appendChild(item);
     list.after(after);
   }
@@ -1377,8 +1500,16 @@ function extractLIsFromList(selectedLIs) {
 
 function getSelectedLineBlocks(range, container) {
   if (!range || !container) return [];
-  if (!container.contains(range.startContainer) && range.startContainer !== container) return [];
-  if (!container.contains(range.endContainer) && range.endContainer !== container) return [];
+  if (
+    !container.contains(range.startContainer) &&
+    range.startContainer !== container
+  )
+    return [];
+  if (
+    !container.contains(range.endContainer) &&
+    range.endContainer !== container
+  )
+    return [];
 
   const findNearestBlock = (node, offset = 0) => {
     if (!node) return null;
@@ -1388,15 +1519,19 @@ function getSelectedLineBlocks(range, container) {
       .join(",");
 
     if (node === container) {
-      const rootBlocks = Array.from(container.querySelectorAll(`:scope > ${blockSelector}`));
+      const rootBlocks = Array.from(
+        container.querySelectorAll(`:scope > ${blockSelector}`),
+      );
       if (!rootBlocks.length) return null;
       const index = Math.max(0, Math.min(rootBlocks.length - 1, offset));
       return rootBlocks[index] || rootBlocks[0];
     }
 
-    if (node.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.has(node.tagName)) return node;
+    if (node.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.has(node.tagName))
+      return node;
 
-    let current = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    let current =
+      node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     while (current && current !== container) {
       // Return LI directly instead of walking up to UL/OL
       if (current.tagName === "LI") return current;
@@ -1414,13 +1549,17 @@ function getSelectedLineBlocks(range, container) {
   const allElements = Array.from(container.querySelectorAll(selector));
   // Filter out UL/OL that contain LI children (prefer LI granularity)
   const blocks = allElements.filter((el) => {
-    if (el.tagName === "UL" || el.tagName === "OL") return !el.querySelector("li");
+    if (el.tagName === "UL" || el.tagName === "OL")
+      return !el.querySelector("li");
     return true;
   });
   if (!blocks.length) return [];
 
   if (range.collapsed) {
-    const startBlock = findNearestBlock(range.startContainer, range.startOffset);
+    const startBlock = findNearestBlock(
+      range.startContainer,
+      range.startOffset,
+    );
     return startBlock ? [startBlock] : [];
   }
 
@@ -1469,7 +1608,11 @@ function sanitizeNode(node, format) {
         else el.removeAttribute("href");
         continue;
       }
-      if (el.tagName === "INPUT" && (attr.name === "type" || attr.name === "checked")) continue;
+      if (
+        el.tagName === "INPUT" &&
+        (attr.name === "type" || attr.name === "checked")
+      )
+        continue;
       if (el.tagName === "UL" && attr.name === "data-task-list") continue;
       el.removeAttribute(attr.name);
     }
@@ -1495,7 +1638,8 @@ function moveNodeChildren(target, source, stripTaskCheckbox) {
     target.appendChild(child);
   }
 
-  if (!target.childNodes.length) target.appendChild(document.createElement("br"));
+  if (!target.childNodes.length)
+    target.appendChild(document.createElement("br"));
 }
 
 function definedTooltip(label) {

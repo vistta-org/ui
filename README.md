@@ -28,7 +28,12 @@ const config = { styles: [style()] };
 import { Button, Card, Input } from "@vistta/ui";
 
 <Card>
-  <Input name="title" label="Title" value={title} onInput={(event) => (title = event.target.value)} />
+  <Input
+    name="title"
+    label="Title"
+    value={title}
+    onInput={(event) => (title = event.target.value)}
+  />
   <Button label="Save" style:variant="primary" onClick={save} />
 </Card>;
 ```
@@ -110,7 +115,7 @@ import { Dropdown } from "@vistta/ui";
 />;
 ```
 
-`Dropdown` requires `items`; entries are button props, nested `items` submenus, or `{ divider: true }`. `trigger` is `click` (default) or `hover`; `close` is `auto` (default) or an outside-click callback. `onOpen` and `onClose` report visibility changes. `label`, `icon`, `loading`, `disabled`, and `hidden` configure the trigger. Use `button` for additional trigger `Button` props and `button.style` for trigger styling. `style` styles the popover; its `variant` supplies the default item and trigger variant, while `align` controls placement. `button.style.variant` overrides the trigger variant.
+`Dropdown` requires `items`; entries are button props, nested `items` submenus, `{ divider: true }`, or a JSX element. `trigger` is `click` (default) or `hover`; `close` is `auto` (default) or an outside-click callback. `onOpen` and `onClose` report visibility changes. `label`, `icon`, `loading`, `disabled`, and `hidden` configure the trigger. Use `button` for additional trigger `Button` props and `button.style` for trigger styling. `style` styles the popover; its `variant` supplies the default item and trigger variant, while `align` controls placement. `button.style.variant` overrides the trigger variant.
 
 ### Menu
 
@@ -126,7 +131,7 @@ import { Menu } from "@vistta/ui";
 />;
 ```
 
-`Menu` accepts `items` with button props, nested `items`, `{ divider: true }`, and falsy entries. `type` is `horizontal` or `vertical`; overflowing entries are placed in a Dropdown. Menu items use Button props.
+`Menu` accepts `items` with button props, nested `items`, `{ divider: true }`, JSX elements, and falsy entries. `type` is `horizontal` or `vertical`; `align` is `left` or `right` for horizontal menus and `top` or `bottom` for vertical menus. `limit` sets the maximum number of non-divider items rendered inline before moving the rest into the overflow Dropdown. Overflowing entries are placed in a Dropdown. Menu items use Button props.
 
 ### Accordion
 
@@ -134,7 +139,7 @@ import { Menu } from "@vistta/ui";
 import { Accordion } from "@vistta/ui";
 
 <Accordion title="Details" open>
-  Content
+  Children
 </Accordion>;
 ```
 
@@ -147,14 +152,14 @@ import { Accordion } from "@vistta/ui";
 
 <Accordion.Group
   items={[
-    { title: "First", content: <p>One</p> },
-    { title: "Second", content: <p>Two</p> },
+    { title: "First", children: <p>One</p> },
+    { title: "Second", children: <p>Two</p> },
   ]}
   open={0}
 />;
 ```
 
-`Accordion.Group` accepts `items` with `title` and `content`, initial `open` index (`-1` for none), `icon`, and `allowMultipleOpen` (default `false`). Note the `open` overload: on `Accordion` it is a boolean per-item state, while on `Accordion.Group` it is the zero-based index of the item that starts expanded — the group passes each item the boolean form.
+`Accordion.Group` accepts `items` with `title` and `children`, initial `open` index (`-1` for none), `icon`, and `allowMultipleOpen` (default `false`). Note the `open` overload: on `Accordion` it is a boolean per-item state, while on `Accordion.Group` it is the zero-based index of the item that starts expanded — the group passes each item the boolean form.
 
 ### Modal
 
@@ -193,7 +198,12 @@ import { Popover } from "@vistta/ui";
 ```jsx
 import { Calendar } from "@vistta/ui";
 
-<Calendar type="month" date={new Date()} controls="all" onChange={handleDateChange} />;
+<Calendar
+  type="month"
+  date={new Date()}
+  controls="all"
+  onChange={handleDateChange}
+/>;
 ```
 
 `Calendar` supports `month` (default), `week`, and `day` views; `date` is a `Date` or `DateTime`, `starting` sets the first weekday, and `items(date, enabled)` supplies content for a date. `controls` is `all` (default), `gesture`, or `none`. A cancelable `change` event on navigation or selection carries the new date in `event.date`; `preventDefault()` stops the change.
@@ -203,7 +213,11 @@ import { Calendar } from "@vistta/ui";
 ```jsx
 import { Carousel } from "@vistta/ui";
 
-<Carousel items={[<div>First</div>, <div>Second</div>]} active={0} onChange={handleSlideChange} />;
+<Carousel
+  items={[<div>First</div>, <div>Second</div>]}
+  active={0}
+  onChange={handleSlideChange}
+/>;
 ```
 
 `Carousel` accepts an array of JSX elements or an `items(active, offset)` renderer, `active` (index for arrays), `direction` (`horizontal` or `vertical`), `renderOffset`, and the same `controls` options. Its cancelable `change` event includes `event.item` and `event.index`. A carousel ref exposes `next()`, `previous()`, and `scrollTo(index)` on the rendered element.
@@ -239,7 +253,11 @@ import { Table } from "@vistta/ui";
 ```jsx
 import { Toast } from "@vistta/ui";
 
-<Toast message="Saved" style={{ variant: "success", float: "top" }} onDismiss={dismissToast} />;
+<Toast
+  message="Saved"
+  style={{ variant: "success", float: "top" }}
+  onDismiss={dismissToast}
+/>;
 ```
 
 `Toast` accepts `message`, `style.variant` (`basic`, `success`, `error`, `info`, `warning`), `style.float` (`top` or `bottom`), `onDismiss`, and `onOutsideClick`.

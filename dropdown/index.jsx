@@ -1,4 +1,4 @@
-import { Anchor, Component, Ref, Style } from "@vistta/js";
+import { Anchor, Component, Element, Ref, Style } from "@vistta/js";
 import Button, { iconToStyle } from "../button";
 import Popover from "../popover";
 import { style as globalStyle } from "../utils";
@@ -30,7 +30,8 @@ const HANDLED_PROPS = [
  * @typedef {Omit<import("../button").ButtonProps, "type">} ButtonProps
  * @typedef {import("../button").Variants} ButtonVariants
  *
- * @typedef {Omit<ButtonProps, "ref" | "onClose" | "onOpen"> & { items?: DropdownItem[], divider?: boolean, onOpen?: () => void, onClose?: () => void }} DropdownItem
+ * @typedef {Omit<ButtonProps, "ref" | "onClose" | "onOpen"> & { items?: DropdownItem[], divider?: boolean, onOpen?: () => void, onClose?: () => void }} DropdownItemProps
+ * @typedef {DropdownItemProps | JSX.Element} DropdownItem
  *
  * @typedef {JSX.EventHandlers & {
  *  id?: string,
@@ -98,7 +99,7 @@ class Dropdown extends Component {
           icon={
             this.loading || this.button?.loading
               ? "loading"
-              : this.icon || this.button?.icon
+              : this.icon || this.button?.icon || "e313"
           }
           loading={this.loading || this.button?.loading}
           disabled={
@@ -185,33 +186,39 @@ class Dropdown extends Component {
             this.styleObj,
           )}
         >
-          {this.items?.reduce?.((acc, props) => {
-            if (!props) return acc;
-            if (props.divider) return [...acc, <div style="divider; my:0" />];
-            if (props?.items)
+          {this.items?.reduce?.(
+            /** @param {JSX.Element[]} acc */
+            (acc, props) => {
+              if (!props) return acc;
+              if (props instanceof Element) return [...acc, props];
+              const item = /** @type {DropdownItemProps} */ (props);
+              if (item.divider) return [...acc, <div style="divider; my:0" />];
+              if (item?.items)
+                return [
+                  ...acc,
+                  <Dropdown
+                    {...item}
+                    onOpen={() => (this.#preventClose = true)}
+                    onClose={() => (this.#preventClose = false)}
+                    style={Style.assign(
+                      { variant: this.styleObj?.variant },
+                      item.style,
+                    )}
+                  />,
+                ];
               return [
                 ...acc,
-                <Dropdown
-                  {...props}
-                  onOpen={() => (this.#preventClose = true)}
-                  onClose={() => (this.#preventClose = false)}
+                <Button
+                  {...item}
                   style={Style.assign(
                     { variant: this.styleObj?.variant },
-                    props.style,
+                    item.style,
                   )}
                 />,
               ];
-            return [
-              ...acc,
-              <Button
-                {...props}
-                style={Style.assign(
-                  { variant: this.styleObj?.variant },
-                  props.style,
-                )}
-              />,
-            ];
-          }, [])}
+            },
+            /** @type {JSX.Element[]} */ ([]),
+          )}
         </Popover>
       </>
     );
